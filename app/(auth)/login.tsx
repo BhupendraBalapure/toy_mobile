@@ -45,8 +45,7 @@ export default function LoginScreen() {
             <ArrowLeft size={22} color={c.textPrimary} />
           </TouchableOpacity>
 
-          <Text style={[styles.logo, { color: c.textPrimary }]}>AVENGERS</Text>
-          <Text style={[styles.logoSub, { color: c.sand }]}>HEADQUARTERS</Text>
+          <Text style={[styles.logo, { color: c.textPrimary }]}>VELCARIO</Text>
           <Text style={[styles.subtitle, { color: c.textMuted }]}>Sign in to your account</Text>
 
           <View style={styles.form}>

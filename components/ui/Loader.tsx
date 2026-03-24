@@ -49,9 +49,9 @@ export function Loader({ size = 'large' }: { size?: 'small' | 'large' }) {
     outputRange: ['0deg', '360deg'],
   });
 
-  const ringSize = isSmall ? 40 : 80;
+  const ringSize = isSmall ? 40 : 120;
   const borderW = isSmall ? 2 : 3;
-  const logoSize = isSmall ? 12 : 22;
+  const logoSize = isSmall ? 10 : 18;
 
   if (isSmall) {
     return (
@@ -83,7 +83,7 @@ export function Loader({ size = 'large' }: { size?: 'small' | 'large' }) {
           transform: [{ rotate: spin }],
         }]} />
         <View style={styles.logoContainer}>
-          <Text style={[styles.logo, { color: c.sand, fontSize: logoSize }]}>AHQ</Text>
+          <Text style={[styles.logo, { color: c.sand, fontSize: logoSize }]}>Velcario</Text>
         </View>
       </Animated.View>
     </View>

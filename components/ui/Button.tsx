@@ -59,7 +59,7 @@ export function Button({
         { backgroundColor: bgColors[variant] },
         variant === 'outline' && { borderWidth: 1, borderColor: c.border },
         paddings[size],
-        (disabled || loading) && { opacity: 0.5 },
+        disabled && { opacity: 0.5 },
         style,
       ]}
     >
@@ -90,6 +90,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 10,
+    minHeight: 44,
   },
   text: {
     fontWeight: '600',

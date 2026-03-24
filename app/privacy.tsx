@@ -19,7 +19,7 @@ export default function PrivacyScreen() {
       </View>
       <ScrollView contentContainerStyle={styles.content}>
         <Text style={[styles.body, { color: c.textSecondary }]}>
-          At Avengers HQ, we value your privacy. This policy outlines how we collect, use, and protect your personal information.{'\n\n'}
+          At Velcario, we value your privacy. This policy outlines how we collect, use, and protect your personal information.{'\n\n'}
           <Text style={[styles.heading, { color: c.textPrimary }]}>Information We Collect{'\n'}</Text>
           We collect information you provide when creating an account, placing orders, or contacting us. This includes name, email, phone number, and shipping address.{'\n\n'}
           <Text style={[styles.heading, { color: c.textPrimary }]}>How We Use Your Information{'\n'}</Text>
@@ -27,7 +27,7 @@ export default function PrivacyScreen() {
           <Text style={[styles.heading, { color: c.textPrimary }]}>Data Protection{'\n'}</Text>
           We implement industry-standard security measures to protect your personal data. Your payment information is encrypted and never stored on our servers.{'\n\n'}
           <Text style={[styles.heading, { color: c.textPrimary }]}>Contact{'\n'}</Text>
-          For privacy-related queries, contact us at privacy@avengershq.com
+          For privacy-related queries, contact us at privacy@velcario.store
         </Text>
       </ScrollView>
     </SafeAreaView>

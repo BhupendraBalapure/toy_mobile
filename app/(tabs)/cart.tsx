@@ -21,7 +21,7 @@ export default function CartScreen() {
         <EmptyState
           icon={<ShoppingBag size={48} color={c.textMuted} />}
           title="Your cart is empty"
-          subtitle="Add some Marvel collectibles to your cart!"
+          subtitle="Add some amazing toys to your cart!"
           buttonTitle="Shop Now"
           onButtonPress={() => router.push('/(tabs)')}
         />

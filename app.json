@@ -1,12 +1,12 @@
 {
   "expo": {
-    "name": "Avengers HQ",
-    "slug": "avengers-hq-mobile",
+    "name": "Velcario",
+    "slug": "velcario-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "scheme": "avengershq",
+    "scheme": "velcario",
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
@@ -14,7 +14,7 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.avengershq.mobile"
+      "bundleIdentifier": "com.velcario.mobile"
     },
     "android": {
       "adaptiveIcon": {
@@ -23,7 +23,7 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "package": "com.avengershq.mobile"
+      "package": "com.velcario.mobile"
     },
     "web": {
       "favicon": "./assets/favicon.png",
@@ -35,7 +35,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Allow Avengers HQ to use your location to auto-fill your delivery address."
+          "locationWhenInUsePermission": "Allow Velcario to use your location to auto-fill your delivery address."
         }
       ]
     ]

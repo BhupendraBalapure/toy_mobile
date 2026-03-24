@@ -5,6 +5,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import Toast from 'react-native-toast-message';
 import { useThemeStore } from '../store/useThemeStore';
 import { useThemeColors } from '../hooks/useThemeColors';
+import { toastConfig } from '../components/ui/ToastConfig';
 
 export default function RootLayout() {
   const theme = useThemeStore((s) => s.theme);
@@ -30,10 +31,12 @@ export default function RootLayout() {
         <Stack.Screen name="new-arrivals" />
         <Stack.Screen name="checkout" />
         <Stack.Screen name="track-order" />
+        <Stack.Screen name="my-orders" />
+        <Stack.Screen name="order-detail" />
         <Stack.Screen name="contact" />
         <Stack.Screen name="faq" />
       </Stack>
-      <Toast />
+      <Toast config={toastConfig} position="bottom" bottomOffset={80} />
     </GestureHandlerRootView>
   );
 }

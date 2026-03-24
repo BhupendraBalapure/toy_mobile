@@ -30,7 +30,7 @@ export default function ProductDetailScreen() {
   const router = useRouter();
   const addItem = useCartStore((s) => s.addItem);
   const toggleWishlist = useWishlistStore((s) => s.toggleWishlist);
-  const isInWishlist = useWishlistStore((s) => s.isInWishlist);
+  const wishlistItems = useWishlistStore((s) => s.items);
 
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
@@ -47,7 +47,7 @@ export default function ProductDetailScreen() {
   if (!product) return null;
 
   const images = parseImages(product.images);
-  const inWishlist = isInWishlist(product.id);
+  const inWishlist = wishlistItems.some((i) => i.id === product.id);
   const finalPrice = product.price - product.discount;
   const discountPercent = product.discount > 0 ? Math.round((product.discount / product.price) * 100) : 0;
 
@@ -75,7 +75,8 @@ export default function ProductDetailScreen() {
         <View style={styles.headerRight}>
           <TouchableOpacity
             style={[styles.headerBtn, { backgroundColor: c.bgCard }]}
-            onPress={() =>
+            onPress={() => {
+              const was = inWishlist;
               toggleWishlist({
                 id: product.id,
                 name: product.name,
@@ -83,10 +84,15 @@ export default function ProductDetailScreen() {
                 discount: product.discount,
                 images: product.images,
                 brand: product.brand ? { name: product.brand.name } : undefined,
-              })
-            }
+              });
+              Toast.show({
+                type: was ? 'info' : 'success',
+                text1: was ? 'Removed from wishlist' : 'Added to wishlist',
+                text2: product.name,
+              });
+            }}
           >
-            <Heart size={20} color={inWishlist ? c.crimson : c.textPrimary} fill={inWishlist ? c.crimson : 'none'} />
+            <Heart size={20} color={inWishlist ? '#ef4444' : c.textPrimary} fill={inWishlist ? '#ef4444' : 'none'} />
           </TouchableOpacity>
         </View>
       </View>

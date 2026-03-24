@@ -48,7 +48,7 @@ export default function RegisterScreen() {
           </TouchableOpacity>
 
           <Text style={[styles.title, { color: c.textPrimary }]}>CREATE ACCOUNT</Text>
-          <Text style={[styles.subtitle, { color: c.textMuted }]}>Join the Avengers HQ</Text>
+          <Text style={[styles.subtitle, { color: c.textMuted }]}>Join Velcario</Text>
 
           <View style={styles.form}>
             <Input label="Full Name *" value={name} onChangeText={setName} placeholder="Enter your name" />

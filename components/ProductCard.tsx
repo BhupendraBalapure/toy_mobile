@@ -18,10 +18,10 @@ export function ProductCard({ product }: { product: Product }) {
   const router = useRouter();
   const addItem = useCartStore((s) => s.addItem);
   const toggleWishlist = useWishlistStore((s) => s.toggleWishlist);
-  const isInWishlist = useWishlistStore((s) => s.isInWishlist);
+  const wishlistItems = useWishlistStore((s) => s.items);
 
   const images = parseImages(product.images);
-  const inWishlist = isInWishlist(product.id);
+  const inWishlist = wishlistItems.some((i) => i.id === product.id);
   const discountPercent = product.discount > 0
     ? Math.round((product.discount / product.price) * 100)
     : 0;
@@ -39,6 +39,7 @@ export function ProductCard({ product }: { product: Product }) {
   };
 
   const handleToggleWishlist = () => {
+    const wasInWishlist = inWishlist;
     toggleWishlist({
       id: product.id,
       name: product.name,
@@ -46,6 +47,11 @@ export function ProductCard({ product }: { product: Product }) {
       discount: product.discount,
       images: product.images,
       brand: product.brand ? { name: product.brand.name } : undefined,
+    });
+    Toast.show({
+      type: wasInWishlist ? 'info' : 'success',
+      text1: wasInWishlist ? 'Removed from wishlist' : 'Added to wishlist',
+      text2: product.name,
     });
   };
 
@@ -68,8 +74,8 @@ export function ProductCard({ product }: { product: Product }) {
         >
           <Heart
             size={16}
-            color={inWishlist ? c.crimson : c.textMuted}
-            fill={inWishlist ? c.crimson : 'none'}
+            color={inWishlist ? '#ef4444' : c.textMuted}
+            fill={inWishlist ? '#ef4444' : 'none'}
           />
         </TouchableOpacity>
       </View>

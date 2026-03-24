@@ -13,5 +13,6 @@ export const orderService = {
   }) => api.post<Order>('/api/orders', data),
 
   getAll: () => api.get<Order[]>('/api/orders'),
+  getMyOrders: () => api.get<Order[]>('/api/orders/my'),
   getById: (id: string) => api.get<Order>(`/api/orders/${id}`),
 };

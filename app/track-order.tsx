@@ -56,7 +56,7 @@ export default function TrackOrderScreen() {
           label="Order ID"
           value={orderId}
           onChangeText={setOrderId}
-          placeholder="e.g. AHQ-1001"
+          placeholder="e.g. VLC-1001"
           error={error}
         />
         <Button title="Track" onPress={handleTrack} loading={loading} />

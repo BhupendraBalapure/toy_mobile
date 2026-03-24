@@ -53,7 +53,7 @@ export default function ContactScreen() {
           <View style={[styles.infoCard, { backgroundColor: c.bgCard, borderColor: c.borderLight }]}>
             <View style={styles.infoRow}>
               <Mail size={16} color={c.sand} />
-              <Text style={[styles.infoText, { color: c.textSecondary }]}>support@avengershq.com</Text>
+              <Text style={[styles.infoText, { color: c.textSecondary }]}>support@velcario.store</Text>
             </View>
             <View style={styles.infoRow}>
               <Phone size={16} color={c.sand} />
@@ -61,7 +61,7 @@ export default function ContactScreen() {
             </View>
             <View style={styles.infoRow}>
               <MapPin size={16} color={c.sand} />
-              <Text style={[styles.infoText, { color: c.textSecondary }]}>Avengers Tower, Mumbai</Text>
+              <Text style={[styles.infoText, { color: c.textSecondary }]}>Velcario HQ, Mumbai</Text>
             </View>
           </View>
 
