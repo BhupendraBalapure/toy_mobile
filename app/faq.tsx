@@ -9,7 +9,7 @@ const FAQS = [
   { q: 'What payment methods do you accept?', a: 'We accept Cash on Delivery (COD) and UPI payments. More payment options coming soon!' },
   { q: 'How long does delivery take?', a: 'Standard delivery takes 5-7 business days. Express delivery is available for select locations.' },
   { q: 'Can I return or exchange a product?', a: 'Yes, we offer a 7-day return policy. Products must be in original packaging and unused condition.' },
-  { q: 'Are all products authentic?', a: 'Yes, all products sold on Avengers HQ are 100% authentic and officially licensed merchandise.' },
+  { q: 'Are all products authentic?', a: 'Yes, all products sold on Velcario are 100% authentic and officially licensed merchandise.' },
   { q: 'How do I track my order?', a: 'You can track your order using the Track Order feature in the app. Just enter your order ID.' },
   { q: 'Do you ship internationally?', a: 'Currently, we only ship within India. International shipping will be available soon.' },
 ];

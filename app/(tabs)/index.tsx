@@ -17,6 +17,7 @@ import { useThemeColors } from '../../hooks/useThemeColors';
 import { useThemeStore } from '../../store/useThemeStore';
 import { ProductCard } from '../../components/ProductCard';
 import { Loader } from '../../components/ui/Loader';
+import { FadeIn } from '../../components/ui/FadeIn';
 import { productService } from '../../services/products';
 import { categoryService } from '../../services/categories';
 import { brandService } from '../../services/brands';
@@ -85,8 +86,7 @@ export default function HomeScreen() {
         {/* Header */}
         <View style={styles.header}>
           <View>
-            <Text style={[styles.logo, { color: c.textPrimary }]}>AVENGERS</Text>
-            <Text style={[styles.logoSub, { color: c.sand }]}>HEADQUARTERS</Text>
+            <Text style={[styles.logo, { color: c.textPrimary }]}>VELCARIO</Text>
           </View>
           <TouchableOpacity onPress={toggleTheme} style={[styles.themeBtn, { backgroundColor: c.bgCard }]}>
             {theme === 'dark' ? <Sun size={20} color={c.sand} /> : <Moon size={20} color={c.obsidian} />}
@@ -95,7 +95,7 @@ export default function HomeScreen() {
 
         {/* Banners */}
         {banners.length > 0 && (
-          <View style={styles.bannerSection}>
+          <FadeIn delay={100} style={styles.bannerSection}>
             <FlatList
               data={banners}
               horizontal
@@ -127,11 +127,11 @@ export default function HomeScreen() {
                 />
               ))}
             </View>
-          </View>
+          </FadeIn>
         )}
 
         {/* Categories */}
-        <View style={styles.section}>
+        <FadeIn delay={200} style={styles.section}>
           <View style={styles.sectionHeader}>
             <Text style={[styles.sectionTitle, { color: c.textPrimary }]}>CATEGORIES</Text>
             <TouchableOpacity onPress={() => router.push('/(tabs)/categories')} style={styles.seeAll}>
@@ -159,11 +159,11 @@ export default function HomeScreen() {
               </TouchableOpacity>
             )}
           />
-        </View>
+        </FadeIn>
 
         {/* Featured Products */}
         {featuredProducts.length > 0 && (
-          <View style={styles.section}>
+          <FadeIn delay={300} style={styles.section}>
             <View style={styles.sectionHeader}>
               <Text style={[styles.sectionTitle, { color: c.textPrimary }]}>FEATURED</Text>
               <TouchableOpacity onPress={() => router.push('/products')} style={styles.seeAll}>
@@ -176,11 +176,11 @@ export default function HomeScreen() {
                 <ProductCard key={p.id} product={p} />
               ))}
             </View>
-          </View>
+          </FadeIn>
         )}
 
         {/* Brands */}
-        <View style={styles.section}>
+        <FadeIn delay={400} style={styles.section}>
           <View style={styles.sectionHeader}>
             <Text style={[styles.sectionTitle, { color: c.textPrimary }]}>BRANDS</Text>
             <TouchableOpacity onPress={() => router.push('/brands')} style={styles.seeAll}>
@@ -206,11 +206,11 @@ export default function HomeScreen() {
               </TouchableOpacity>
             )}
           />
-        </View>
+        </FadeIn>
 
         {/* New Arrivals */}
         {newArrivals.length > 0 && (
-          <View style={styles.section}>
+          <FadeIn delay={500} style={styles.section}>
             <View style={styles.sectionHeader}>
               <Text style={[styles.sectionTitle, { color: c.textPrimary }]}>NEW ARRIVALS</Text>
               <TouchableOpacity onPress={() => router.push('/new-arrivals')} style={styles.seeAll}>
@@ -223,7 +223,7 @@ export default function HomeScreen() {
                 <ProductCard key={p.id} product={p} />
               ))}
             </View>
-          </View>
+          </FadeIn>
         )}
 
         <View style={{ height: 30 }} />

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, KeyboardAvoidingView, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -17,6 +17,13 @@ export default function CheckoutScreen() {
   const router = useRouter();
   const { items, getTotalPrice, clearCart } = useCartStore();
   const user = useAuthStore((s) => s.user);
+
+  useEffect(() => {
+    if (!user) {
+      Toast.show({ type: 'info', text1: 'Please login first', text2: 'Login required to place an order' });
+      router.replace('/(auth)/login');
+    }
+  }, [user]);
 
   const [name, setName] = useState(user?.name || '');
   const [email, setEmail] = useState(user?.email || '');

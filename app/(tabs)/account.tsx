@@ -16,6 +16,7 @@ import {
   Truck,
   RotateCcw,
   MessageSquare,
+  ShoppingBag,
 } from 'lucide-react-native';
 import { useThemeColors } from '../../hooks/useThemeColors';
 import { useAuthStore } from '../../store/useAuthStore';
@@ -27,6 +28,7 @@ export default function AccountScreen() {
   const { user, logout } = useAuthStore();
 
   const menuItems = [
+    { icon: ShoppingBag, label: 'My Orders', route: '/my-orders', authRequired: true },
     { icon: Package, label: 'Track Order', route: '/track-order' },
     { icon: MessageSquare, label: 'Contact Us', route: '/contact' },
     { icon: HelpCircle, label: 'FAQ', route: '/faq' },
@@ -88,7 +90,13 @@ export default function AccountScreen() {
             <TouchableOpacity
               key={index}
               style={[styles.menuItem, { borderColor: c.borderLight }]}
-              onPress={() => router.push(item.route as any)}
+              onPress={() => {
+                if ((item as any).authRequired && !user) {
+                  router.push('/(auth)/login');
+                } else {
+                  router.push(item.route as any);
+                }
+              }}
             >
               <item.icon size={18} color={c.textSecondary} />
               <Text style={[styles.menuLabel, { color: c.textPrimary }]}>{item.label}</Text>
